@@ -1,15 +1,21 @@
 var addTaskButton = document.getElementById('addTaskButton');
 var taskInput = document.getElementById('taskInput');
 var taskList = document.getElementById('taskList');
-var newItem = document.createElement('li');
-var deleteButton = document.createElement('button');
 addTaskButton.addEventListener('click', function () {
+    if (taskInput.value.trim() === '') {
+        taskInput.classList.add('shake');
+        setTimeout(function () { return taskInput.classList.remove('shake'); }, 300);
+        return;
+    }
+    var newItem = document.createElement('li');
+    var deleteButton = document.createElement('button');
     var checkbox = document.createElement('input');
     var spanEl = document.createElement('span');
     checkbox.type = 'checkbox';
     newItem.appendChild(checkbox);
     spanEl.textContent = taskInput.value;
-    taskList.appendChild(spanEl);
+    newItem.appendChild(spanEl);
+    taskList.appendChild(newItem);
     // Creating the delete button
     deleteButton.textContent = 'x';
     newItem.appendChild(deleteButton);
@@ -24,6 +30,7 @@ addTaskButton.addEventListener('click', function () {
         }
     });
     // Adding logic to the deleteButton
+    deleteButton.classList = 'deletButton';
     deleteButton.addEventListener('click', function () {
         newItem.remove();
     });
