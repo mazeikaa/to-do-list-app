@@ -1,84 +1,139 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* === General Layout === */
 body {
-  font-family: system-ui, sans-serif;
-  background-color: lightseagreen;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
-
-.container {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-}
-
-h1 {
-  text-align: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f8f9fb;
   color: #333;
-  margin-bottom: 1rem;
-}
-
-/* Input + button row */
-.input-group {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
 }
 
+/* === Input and Button === */
 #taskInput {
-  flex: 1;
-  padding: 0.6rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 0.5rem 1rem;
   font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  width: 250px;
+  margin-right: 0.5rem;
+  text-transform: capitalize;
+}
+
+#taskInput:focus {
+  border-color: #5c9ded;
+  box-shadow: 0 0 3px #5c9ded;
 }
 
 #addTaskButton {
-  padding: 0.6rem 1rem;
-  border: none;
-  background-color: #2563eb;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
+  padding: 0.55rem 1rem;
   font-size: 1rem;
-  transition: background 0.2s;
+  border: none;
+  border-radius: 8px;
+  background-color: #5c9ded;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 #addTaskButton:hover {
-  background-color: #1d4ed8;
+  background-color: #4988d8;
 }
 
+/* === Task List === */
 #taskList {
   list-style: none;
-  margin-top: 1rem;
+  padding: 0;
+  margin-top: 1.5rem;
+  width: 340px;
 }
 
+/* === Task Items === */
 #taskList li {
-  background: #f9fafb;
-  padding: 0.6rem 0.8rem;
-  margin-bottom: 0.5rem;
-  border-radius: 6px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  transition: background 0.2s;
+  justify-content: space-between;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
 }
 
-#taskList li:hover {
-  background: #eef2ff;
-}
-
-#taskList input[type="checkbox"] {
+/* Keep the checkbox and text grouped on the left */
+#taskList li input[type="checkbox"] {
+  margin-right: 0.75rem;
   transform: scale(1.2);
+    appearance: none;           /* Remove default browser style */
+  -webkit-appearance: none;   /* For Safari */
+  width: 18px;
+  height: 18px;
+  border: 2px solid #5c9ded;
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
   cursor: pointer;
+  margin-right: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+
+/* Checked state */
+#taskList li input[type="checkbox"]:checked {
+  background-color: #5c9ded;
+  border-color: #5c9ded;
+}
+
+/* The checkmark (drawn with a pseudo-element) */
+#taskList li input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Hover effect */
+#taskList li input[type="checkbox"]:hover {
+  border-color: #4988d8;
+  box-shadow: 0 0 4px rgba(92, 157, 237, 0.4);
+}
+
+/* === Text Span === */
+#taskList li span {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* === Delete Button === */
+.deletButton {
+  background: #f95c5c;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.deletButton:hover {
+  background: #e04a4a;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.3s;
+  border-color: #f95c5c;   /* optional: highlight in red */
 }
